@@ -5,7 +5,7 @@ pipeline {
     environment {
         GIT_CREDS_ID     = 'backup-job-token'
         SCRIPTS_DIR      = '.'
-        immich_ENV_ID = 'immich-env-file'
+        IMMICH_ENV_ID    = 'immich-env-file'
     }
 
     triggers {
@@ -26,7 +26,7 @@ pipeline {
             agent { label 'immich-home' }
             steps {
                 checkout scm
-                withCredentials([file(credentialsId: "${env.immich_ENV_ID}", variable: 'ENV_FILE')]) {
+                withCredentials([file(credentialsId: "${env.IMMICH_ENV_ID}", variable: 'ENV_FILE')]) {
                     wrap([$class: 'AnsiColorBuildWrapper', 'colorMapName': 'gnome-terminal']) {
                         sh """
                             rm -f "${env.SCRIPTS_DIR}/.env"
@@ -50,7 +50,7 @@ pipeline {
             agent { label 'immich-home' }
             steps {
                 checkout scm
-                withCredentials([file(credentialsId: "${env.immich_ENV_ID}", variable: 'ENV_FILE')]) {
+                withCredentials([file(credentialsId: "${env.IMMICH_ENV_ID}", variable: 'ENV_FILE')]) {
                     wrap([$class: 'AnsiColorBuildWrapper', 'colorMapName': 'gnome-terminal']) {
                         sh """
                             rm -f "${env.SCRIPTS_DIR}/.env"
@@ -74,7 +74,7 @@ pipeline {
             agent { label 'immich-home' }
             steps {
                 checkout scm
-                withCredentials([file(credentialsId: "${env.immich_ENV_ID}", variable: 'ENV_FILE')]) {
+                withCredentials([file(credentialsId: "${env.IMMICH_ENV_ID}", variable: 'ENV_FILE')]) {
                     wrap([$class: 'AnsiColorBuildWrapper', 'colorMapName': 'gnome-terminal']) {
                         sh """
                             rm -f "${env.SCRIPTS_DIR}/.env"
@@ -98,7 +98,7 @@ pipeline {
             agent { label 'immich-home' }
             steps {
                 checkout scm
-                withCredentials([file(credentialsId: "${env.immich_ENV_ID}", variable: 'ENV_FILE')]) {
+                withCredentials([file(credentialsId: "${env.IMMICH_ENV_ID}", variable: 'ENV_FILE')]) {
                     wrap([$class: 'AnsiColorBuildWrapper', 'colorMapName': 'gnome-terminal']) {
                         sh """
                             rm -f "${env.SCRIPTS_DIR}/.env"
@@ -135,7 +135,7 @@ pipeline {
             agent { label 'SFTP' }
             steps {
                 checkout scm
-                withCredentials([file(credentialsId: "${env.immich_ENV_ID}", variable: 'ENV_FILE')]) {
+                withCredentials([file(credentialsId: "${env.IMMICH_ENV_ID}", variable: 'ENV_FILE')]) {
                     wrap([$class: 'AnsiColorBuildWrapper', 'colorMapName': 'gnome-terminal']) {
                         sh """
                             rm -f "${env.SCRIPTS_DIR}/.env"
