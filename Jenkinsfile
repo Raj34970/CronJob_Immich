@@ -13,16 +13,16 @@ pipeline {
     }
 
     parameters {
-        booleanParam(name: 'backup_db', defaultValue: true, description: 'Run backup_db')
-        booleanParam(name: 'backup_files', defaultValue: true, description: 'Run backup_files')
+        booleanParam(name: 'backup_db_immich', defaultValue: true, description: 'Run backup_db')
+        booleanParam(name: 'backup_files_immich', defaultValue: true, description: 'Run backup_files')
         booleanParam(name: 'send_sftp_immich', defaultValue: true, description: 'Run send_sftp_immich')
-        booleanParam(name: 'cleanup', defaultValue: true, description: 'Run cleanup')
-        booleanParam(name: 'remove_immich_backups', defaultValue: true, description: 'Run remove_immich_backups')
+        booleanParam(name: 'cleanup_immich', defaultValue: true, description: 'Run cleanup')
+        booleanParam(name: 'sftp_cleanup', defaultValue: true, description: 'Run sftp_cleanup')
     }
 
     stages {
         stage('DB_backup') {
-            when { expression { return params.backup_db } }
+            when { expression { return params.backup_db_immich } }
             agent { label 'immich-home' }
             steps {
                 checkout scm
@@ -46,7 +46,7 @@ pipeline {
         }
 
         stage('backup_file_immich') {
-            when { expression { return params.backup_files } }
+            when { expression { return params.backup_files_immich } }
             agent { label 'immich-home' }
             steps {
                 checkout scm
@@ -94,7 +94,7 @@ pipeline {
         }
 
         stage('Container_VM_cleanup') {
-            when { expression { return params.cleanup } }
+            when { expression { return params.cleanup_immich } }
             agent { label 'immich-home' }
             steps {
                 checkout scm
@@ -118,7 +118,7 @@ pipeline {
         }
 
         stage('VM_cleanup') {
-            when { expression { return params.cleanup } }
+            when { expression { return params.cleanup_immich } }
             agent { label 'immich-home' }
             steps {
                 wrap([$class: 'AnsiColorBuildWrapper', 'colorMapName': 'gnome-terminal']) {
@@ -131,7 +131,7 @@ pipeline {
         }
 
         stage('SFTP_cleanup') {
-            when { expression { return params.remove_immich_backups } }
+            when { expression { return params.sftp_cleanup } }
             agent { label 'SFTP' }
             steps {
                 checkout scm
