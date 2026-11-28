@@ -38,7 +38,7 @@ pipeline {
         GIT_CREDS_ID  = 'backup-job-token'
         SCRIPTS_DIR   = '.'
         IMMICH_ENV_ID = 'immich-env-file'
-        BACKUP_DIR    = '/mnt/data/immich-backups'
+        BACKUP_DIR    = '/mnt/data/backups'
     }
 
     triggers {
