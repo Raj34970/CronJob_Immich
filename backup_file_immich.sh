@@ -13,7 +13,7 @@ set +a
 # Create backup directory if not exists
 sudo mkdir -p "${BACKUP_DIR}"
 
-echo "🔹 Starting Nextcloud files backup at ${TIMESTAMP}..."
+echo "🔹 Starting Immich files backup at ${TIMESTAMP}..."
 
 # Backup Immich external data
 echo "📂 Backing up Immich external data... (2/3)"

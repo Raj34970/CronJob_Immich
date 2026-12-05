@@ -14,7 +14,7 @@ fi
 echo "🔹 Uploading backups to SFTP server ($SFTP_HOST)..."
 
 sftp -P $SFTP_PORT $SFTP_USER@$SFTP_HOST <<EOF
-cd $SFTP_DIR
+cd $SFTP_BACKUP_DIR
 mput $BACKUP_DIR/*
 bye
 EOF
