@@ -19,3 +19,5 @@ echo "🗄️ Dumping Immich database...(1/3)"
 sudo docker exec -t immich_postgres sh -c "pg_dumpall --clean --if-exists --username='${DB_USERNAME}'" | gzip > "${BACKUP_DIR}/immich-db_${TIMESTAMP}.sql.gz"
 
 echo "✅ Backup completed! DB zip saved to: ${BACKUP_DIR}/immich-db_${TIMESTAMP}.sql.gz"
+
+

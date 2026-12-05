@@ -29,3 +29,22 @@ This repository manages the full lifecycle of immich backups across two dedicate
 ├── sftp_cleanup.sh             # Prunes old backups on SFTP while keeping the latest snapshot
 ├── .env                        # Template for required environment variables
 └── README.md                   # Project documentation
+```
+
+## Manual Debug (Essential when the Jenkinsjob goes sideways)
+
+```shell
+# ====== Step 1. Making the backup directory and Chown to the jenkins account ======
+sudo mkdir -p /mnt/data/backups/
+sudo chown jenkins:jenkins /mnt/data/backups/
+
+# ====== Step 2. Backing up the Immich Database ======
+sudo docker exec -t immich_postgres sh -c \
+    "pg_dumpall --clean --if-exists --username='postgres'" \
+    | gzip > "/mnt/data/backups/immich-db_$(date +'%Y-%m-%d_%H-%M-%S').sql.gz"
+
+# ====== Step 3. Backing up the files ======
+tar czf "/mnt/data/backups/immich_external_lib_$(date +'%Y-%m-%d_%H-%M-%S').tar.gz" -C "/mnt/data/immich" import
+tar czf "/mnt/data/backups/immich_app_data_$(date +'%Y-%m-%d_%H-%M-%S').tar.gz" -C "/root/scripts/Immich" library
+
+```

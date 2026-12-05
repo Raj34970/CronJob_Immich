@@ -1,0 +1,13 @@
+BACKUP_DIR="/mnt/data/backups"
+DB_PASSWORD="postgres"
+DB_USERNAME="postgres"
+DB_DATABASE_NAME="immich"
+IMMICH_CONTAINER="immich_server"
+IMMICH_EXTERNAL_LIB="/mnt/data/immich"
+IMMICH_APP_DATA="/root/scripts/Immich"
+
+SFTP_PORT="22"
+SFTP_USER="jenkins"
+SFTP_HOST="sftp.lxhome.local"
+SFTP_BACKUP_DIR="/home/jenkins/Immich"
+
