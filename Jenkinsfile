@@ -130,7 +130,7 @@ pipeline {
             agent { label 'SFTP' }
             steps {
                 script {
-                    runImmichScript('sftp_cleanup.sh', false)()
+                    runImmichScript('sftp_cleanup.sh', true)()
                 }
             }
         }
