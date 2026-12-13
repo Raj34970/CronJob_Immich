@@ -8,7 +8,7 @@ set +a
 
 echo "=====Deleting the immich old backups====="
 
-for prefix in "immich-config_" "immich-data_" "immich-db_"; do
+for prefix in "immich_*" "immich-*" ; do
     find "${SFTP_BACKUP_DIR}" -maxdepth 1 -name "${prefix}*" -printf '%T@ %p\0' \
         | sort -z -rn \
         | cut -z -d' ' -f2- \
@@ -18,3 +18,6 @@ done
 
 echo "Disk space status for the SFTP server"
 df -h ./ | cat
+
+## to debug
+# find /home/jenkins/Immich/ -maxdepth 1 -name "immich_app*" -printf '%T@ %p\0' | sort -z -rn | cut -z -d' ' -f2- | tail -z -n +2
