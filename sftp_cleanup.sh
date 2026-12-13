@@ -1,20 +1,20 @@
 #!/bin/bash
 set -euo pipefail
 
-RETURN_CODE=0
+SCRIPT_DIR="$(dirname "$0")"
 
-# loading the .env file
-if [ ! -f "$(dirname "$0")/.env" ]; then RETURN_CODE=1; echo "No environment file, use the sample file"; fi
-set -a
-source "$(dirname "$0")/.env"
-set +a
+# Load .env only if it exists (allows running locally while supporting Jenkins env injection)
+if [ -f "${SCRIPT_DIR}/.env" ]; then
+    set -a
+    source "${SCRIPT_DIR}/.env"
+    set +a
+fi
 
-set -a
-source "${SCRIPT_DIR}/.env"
-set +a
-
-# Ensure SFTP_BACKUP_DIR is set and non-empty before running destructive commands
-: "${SFTP_BACKUP_DIR:?SFTP_BACKUP_DIR is not set or empty in .env}"
+# Verify the required variable is present (from Jenkins or .env) before proceeding
+if [ -z "${SFTP_BACKUP_DIR:-}" ]; then
+    echo "CRITICAL: SFTP_BACKUP_DIR is not set in the environment or .env file." >&2
+    exit 1
+fi
 
 echo "=====Deleting the immich old backups====="
 
