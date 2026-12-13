@@ -1,13 +1,13 @@
 #!/bin/bash
 set -euo pipefail
 
-SCRIPT_DIR="$(dirname "$0")"
+RETURN_CODE=0
 
-# Loading the .env file
-if [ ! -f "${SCRIPT_DIR}/.env" ]; then
-    echo "CRITICAL: No environment file found at ${SCRIPT_DIR}/.env, use the sample file." >&2
-    exit 1
-fi
+# loading the .env file
+if [ ! -f "$(dirname "$0")/.env" ]; then RETURN_CODE=1; critical "No environment file, use the sample file"; fi
+set -a
+source "$(dirname "$0")/.env"
+set +a
 
 set -a
 source "${SCRIPT_DIR}/.env"
