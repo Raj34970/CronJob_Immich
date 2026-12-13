@@ -4,7 +4,7 @@ set -euo pipefail
 RETURN_CODE=0
 
 # loading the .env file
-if [ ! -f "$(dirname "$0")/.env" ]; then RETURN_CODE=1; critical "No environment file, use the sample file"; fi
+if [ ! -f "$(dirname "$0")/.env" ]; then RETURN_CODE=1; echo "No environment file, use the sample file"; fi
 set -a
 source "$(dirname "$0")/.env"
 set +a
